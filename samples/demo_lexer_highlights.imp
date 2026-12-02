@@ -1,0 +1,10 @@
+// Expected output when calling sumArray() with a new 2-element integer array: 0.
+var integerValue is 1.5 // not split into keyword "integer" + "Value"
+
+routine sumArray(arr: array [] integer): integer is
+    var total is 0
+    for i in 1 .. arr.size loop
+        total := total + arr[i]
+    end
+    return total
+end

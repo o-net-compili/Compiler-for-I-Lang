@@ -1,0 +1,22 @@
+// Expected output from main(): 0 0, then 10 4.
+type Counter is record
+    var visits: integer
+end
+
+routine sumTo(n: integer, counter: Counter): integer is
+    if n = 0 then
+        return 0
+    end
+    counter.visits := counter.visits + 1
+    var subtotal is sumTo(n - 1, counter)
+    // Each call keeps its own n after the recursive call returns.
+    return n + subtotal
+end
+
+routine main() is
+    var counter: Counter
+    var zero is sumTo(0, counter)
+    print zero, counter.visits
+    var total is sumTo(4, counter)
+    print total, counter.visits
+end

@@ -1,0 +1,14 @@
+// Test: Type checking
+// Expected output: 15
+routine add(a: integer, b: integer): integer is
+    return a + b
+end
+
+routine testTypeCheck() is
+    var result: integer
+    result := add(5, 10)  // OK
+    print result
+
+    var x: boolean is true
+    // result := x  // Would be type error if we uncomment this
+end

@@ -1,0 +1,25 @@
+// Expected output when calling testSizelessArray(): 100, then 40, 30, 20, 10 (one per line).
+routine sumArray(arr: array [] integer): integer is
+    var total is 0
+    for i in 1 .. arr.size loop
+        total := total + arr[i]
+    end
+    return total
+end
+
+routine printArrayReverse(arr: array [] integer) is
+    for i in 1 .. arr.size reverse loop
+        print arr[i]
+    end
+end
+
+routine testSizelessArray() is
+    var data: array [4] integer
+    data[1] := 10
+    data[2] := 20
+    data[3] := 30
+    data[4] := 40
+
+    print sumArray(data) // 100
+    printArrayReverse(data) // 40, 30, 20, 10 (one per line)
+end

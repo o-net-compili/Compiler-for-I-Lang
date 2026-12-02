@@ -1,0 +1,7 @@
+// Expected result: runtime error for toBoolean(2); only integer values 0 and 1 are valid.
+// Integer-to-boolean conversion is allowed, but only 0 and 1 are valid.
+routine toBoolean(value: integer): boolean => value
+
+routine main() is
+    print toBoolean(2)
+end

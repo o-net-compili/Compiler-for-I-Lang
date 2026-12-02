@@ -1,0 +1,12 @@
+// Test: Unreachable code removal
+// Expected result: testUnreachableCode(5) returns 5; testUnreachableCode(-5) returns 5.
+routine testUnreachableCode(x: integer): integer is
+    if x > 0 then
+        return x
+        print x     // unreachable - should be removed
+        var y is 5  // unreachable - should be removed
+    end
+
+    return -x
+    var z is 10     // unreachable - should be removed
+end

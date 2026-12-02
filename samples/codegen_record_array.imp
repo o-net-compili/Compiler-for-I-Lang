@@ -1,0 +1,28 @@
+// Expected output from main(): 7 0 0; 8 1 1; 1; 20; 20; 3 (one print per line).
+type Cell is record
+    var value: integer
+end
+
+routine incrementAll(cells: array [] Cell) is
+    for cell in cells loop
+        cell.value := cell.value + 1
+    end
+end
+
+routine main() is
+    var cells: array [3] Cell
+    cells[1].value := 7
+    // Default records in different slots are independent.
+    print cells[1].value, cells[2].value, cells[3].value
+
+    incrementAll(cells)
+    print cells[1].value, cells[2].value, cells[3].value
+
+    // Replacing a record slot copies the reference.
+    cells[2] := cells[1]
+    cells[2].value := 20
+    for cell in cells reverse loop
+        print cell.value
+    end
+    print cells.size
+end

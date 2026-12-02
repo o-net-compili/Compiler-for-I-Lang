@@ -1,0 +1,23 @@
+// Expected output from main(): 9 1.5 true; 3 2.5 true; false (one print per line).
+type Measurement is record
+    var count: integer
+    var average: real
+    var ready: boolean
+end
+
+routine makeMeasurement(count: integer, average: real): Measurement is
+    var result: Measurement
+    result.count := count
+    result.average := average
+    result.ready := true
+    return result
+end
+
+routine main() is
+    var first is makeMeasurement(2, 1.5)
+    var second is makeMeasurement(3, 2.5)
+    first.count := 9
+    print first.count, first.average, first.ready
+    print second.count, second.average, second.ready
+    print first = second
+end

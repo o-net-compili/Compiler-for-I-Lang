@@ -1,0 +1,22 @@
+// Expected output when calling testNestedRecords(): 0.0 10.0 5.0 0.0.
+// A record made of other records (Rectangle holds two Points) -- chained
+// dotted access, per ModifiablePrimary : Identifier { . Identifier | [ Expression ] }.
+type Point is record
+    var x: real
+    var y: real
+end
+
+type Rectangle is record
+    var topLeft: Point
+    var bottomRight: Point
+end
+
+routine testNestedRecords() is
+    var r: Rectangle
+    r.topLeft.x := 0.0
+    r.topLeft.y := 10.0
+    r.bottomRight.x := 5.0
+    r.bottomRight.y := 0.0
+
+    print r.topLeft.x, r.topLeft.y, r.bottomRight.x, r.bottomRight.y // 0.0, 10.0, 5.0, 0.0
+end

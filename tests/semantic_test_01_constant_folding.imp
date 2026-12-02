@@ -1,0 +1,8 @@
+// Test: Constant expression simplification
+routine testConstantFolding(): integer is
+    var a: integer is 5 + 3 * 2  // should become 11
+    var b: integer is 10 - 2
+    var c: boolean is 3 < 5      // should become true
+    var d: boolean is 10 > 20    // should become false
+    return a + b
+end

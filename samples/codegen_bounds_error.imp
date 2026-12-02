@@ -1,0 +1,6 @@
+// Expected result: runtime error because index 4 is outside the 3-element array.
+routine main() is
+    var data: array [3] integer
+    var index is 4
+    data[index] := 99
+end

@@ -1,0 +1,16 @@
+// Expected output when calling testReferenceSemantics(): 99.0 2.0.
+type Point is record
+    var x: real
+    var y: real
+end
+
+routine testReferenceSemantics() is
+    var p1: Point
+    p1.x := 1.0
+    p1.y := 2.0
+
+    var p2 is p1 // same object as p1
+    p2.x := 99.0
+
+    print p1.x, p1.y // 99.0, 2.0
+end

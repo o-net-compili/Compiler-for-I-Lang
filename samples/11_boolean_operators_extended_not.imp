@@ -1,0 +1,8 @@
+// Expected output when calling testBooleanLogic(): false true true false.
+routine testBooleanLogic() is
+    var a is true
+    var b is false
+    var c is not a
+
+    print a and b, a or b, a xor b, c
+end

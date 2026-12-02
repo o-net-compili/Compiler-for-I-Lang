@@ -1,0 +1,8 @@
+// Expected output for a new 5-element real array: five lines containing 0.0.
+type RealArray is array [5] real
+
+routine printArrayElements(arr: RealArray) is
+    for element in arr loop
+        print element
+    end
+end

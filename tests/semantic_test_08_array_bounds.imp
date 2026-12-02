@@ -1,0 +1,9 @@
+// Test: Array bounds checking
+// Expected result: analysis succeeds; executing testArrayBounds traps at arr[-1] with an out-of-bounds error.
+routine testArrayBounds() is
+    type IntArray is array [10] integer
+    var arr: IntArray
+
+    arr[5] := 100    // OK
+    arr[-1] := 50    // Error: negative index
+end

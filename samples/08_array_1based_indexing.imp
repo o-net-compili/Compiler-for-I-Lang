@@ -1,0 +1,9 @@
+// Expected output when calling initializeArray(): 100 999.
+type IntArray is array [10] integer
+
+routine initializeArray() is
+    var arr: IntArray
+    arr[1] := 100
+    arr[10] := 999
+    print arr[1], arr[10]
+end

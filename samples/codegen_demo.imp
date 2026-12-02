@@ -1,0 +1,46 @@
+// Expected output from main(): 120; 100; 40; 30; 20; 10; 11.5 0.0 1; 8 true (one print per line).
+type Point is record
+    var x: real
+    var y: real
+end
+
+var calls is 0
+
+routine factorial(n: integer): integer is
+    if n <= 1 then
+        return 1
+    end
+    return n * factorial(n - 1)
+end
+
+routine sum(data: array [] integer): integer is
+    var result is 0
+    for value in data loop
+        result := result + value
+    end
+    return result
+end
+
+routine move(p: Point) is
+    p.x := p.x + 10.0
+    calls := calls + 1
+end
+
+routine main() is
+    print factorial(5)
+    var data: array [4] integer
+    for i in 1 .. data.size loop
+        data[i] := i * 10
+    end
+    print sum(data)
+    for i in 1 .. data.size reverse loop
+        print data[i]
+    end
+    var p: Point
+    p.x := 1.5
+    var alias is p
+    move(alias)
+    print p.x, p.y, calls
+    var rounded: integer is 7.9
+    print rounded, true xor false
+end

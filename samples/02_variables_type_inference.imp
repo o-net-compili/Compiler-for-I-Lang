@@ -1,0 +1,10 @@
+// Expected output when calling demonstrateVariables(): 10 3.14 false.
+var globalCounter is 0
+
+routine demonstrateVariables() is
+    var x: integer is 10
+    var y: real
+    var z is false
+    y := 3.14
+    print x, y, z
+end

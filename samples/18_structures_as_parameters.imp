@@ -1,0 +1,42 @@
+// Expected output when calling testStructuresAsParameters(): 4.0 6.0, then 15 (one per line).
+// Records and arrays passed into routines and returned back out of them.
+// Parameter passing follows the same conformance rules as Assignment
+// (Project I.pdf, "Routine declarations"), and since these are reference
+// types, passing them is a reference copy, not a deep copy.
+type Point is record
+    var x: real
+    var y: real
+end
+
+routine translatePoint(p: Point, dx: real, dy: real): Point is
+    var result: Point
+    result.x := p.x + dx
+    result.y := p.y + dy
+    return result
+end
+
+type IntArray is array [5] integer
+
+routine sumOfArray(arr: IntArray): integer is
+    var total is 0
+    for i in 1 .. 5 loop
+        total := total + arr[i]
+    end
+    return total
+end
+
+routine testStructuresAsParameters() is
+    var p: Point
+    p.x := 1.0
+    p.y := 2.0
+    var moved is translatePoint(p, 3.0, 4.0)
+    print moved.x, moved.y // 4.0, 6.0
+
+    var data: IntArray
+    data[1] := 1
+    data[2] := 2
+    data[3] := 3
+    data[4] := 4
+    data[5] := 5
+    print sumOfArray(data) // 15
+end

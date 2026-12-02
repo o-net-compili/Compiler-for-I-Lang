@@ -1,0 +1,2 @@
+// Expected result when calling multiply(6, 7): return value 42.
+routine multiply(a: integer, b: integer): integer => a * b

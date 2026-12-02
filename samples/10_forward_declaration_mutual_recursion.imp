@@ -1,0 +1,16 @@
+// Expected result when calling isEven(10): true (1).
+routine isEven(n: integer): boolean // forward decl.
+
+routine isOdd(n: integer): boolean is
+    if n = 0 then
+        return false
+    end
+    return isEven(n - 1)
+end
+
+routine isEven(n: integer): boolean is
+    if n = 0 then
+        return true
+    end
+    return isOdd(n - 1)
+end

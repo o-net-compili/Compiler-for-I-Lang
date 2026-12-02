@@ -1,0 +1,6 @@
+// Expected output when calling printRange(): 10 down to 1 (one per line).
+routine printRange() is
+    for i in 1 .. 10 reverse loop
+        print i
+    end
+end

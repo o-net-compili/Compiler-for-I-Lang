@@ -1,0 +1,14 @@
+// Expected output when calling testFactorial(): 120.
+// Plain (non-mutual) recursion -- addresses the review comment that #10
+// only demonstrated *mutual* recursion via forward declaration. Here a
+// single routine calls itself directly.
+routine factorial(n: integer): integer is
+    if n <= 1 then
+        return 1
+    end
+    return n * factorial(n - 1)
+end
+
+routine testFactorial() is
+    print factorial(5) // 120
+end

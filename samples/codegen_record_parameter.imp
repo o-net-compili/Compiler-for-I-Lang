@@ -1,0 +1,19 @@
+// Expected output from main(): 1 2, then 4 6.
+type Point is record
+    var x: integer
+    var y: integer
+end
+
+routine move(p: Point, dx: integer, dy: integer) is
+    p.x := p.x + dx
+    p.y := p.y + dy
+end
+
+routine main() is
+    var point: Point
+    point.x := 1
+    point.y := 2
+    print point.x, point.y
+    move(point, 3, 4)
+    print point.x, point.y
+end

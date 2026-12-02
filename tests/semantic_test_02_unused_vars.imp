@@ -1,0 +1,9 @@
+// Test: Unused variable removal
+// Expected output: 10
+routine testUnusedVars() is
+    var used: integer is 10
+    var unused1: integer is 5     // should be removed
+    var unused2: boolean is false // should be removed
+
+    print used
+end

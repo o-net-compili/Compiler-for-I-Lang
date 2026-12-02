@@ -1,0 +1,9 @@
+// Expected result when calling findMax(3, 9): return value 9.
+routine findMax(a: integer, b: integer): integer is
+    
+    if a > b then
+        return a
+    else
+        return b
+    end
+end

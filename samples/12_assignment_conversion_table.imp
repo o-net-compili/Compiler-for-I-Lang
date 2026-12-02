@@ -1,0 +1,16 @@
+// Expected output when calling testTypeConversions(): 8, 1, 1.0 (one per line).
+routine testTypeConversions() is
+    var i: integer
+    var r: real is 7.9
+    var flag is true
+
+    i := r // rounds -> 8
+    print i
+
+    i := flag // true -> 1
+    print i
+
+    var f: real
+    f := flag // true -> 1.0
+    print f
+end

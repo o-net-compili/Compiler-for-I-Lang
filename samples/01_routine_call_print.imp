@@ -1,0 +1,7 @@
+// Expected result: compile-time error - duplicate declaration of variable x.
+routine main() is
+    var x is 5
+    var x is 6
+    print x
+end
+

@@ -1,0 +1,20 @@
+// Expected output when calling testArrayOfRecords(): 1.0 1.0 2.0 4.0.
+// An array whose element type is itself a record -- combines indexing
+// ("[Expression]") and dotted access ("." Identifier) on the same
+// ModifiablePrimary chain.
+type Point is record
+    var x: real
+    var y: real
+end
+
+type PointArray is array [3] Point
+
+routine testArrayOfRecords() is
+    var pts: PointArray
+    pts[1].x := 1.0
+    pts[1].y := 1.0
+    pts[2].x := 2.0
+    pts[2].y := 4.0
+
+    print pts[1].x, pts[1].y, pts[2].x, pts[2].y // 1.0, 1.0, 2.0, 4.0
+end

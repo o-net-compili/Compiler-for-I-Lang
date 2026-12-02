@@ -1,0 +1,11 @@
+// Expected output when calling foo(): 20; return value: 10.
+routine foo(): integer is
+    var x is 10
+    if true then
+        var y is 20
+        print y
+    else
+        print x
+    end
+    return x
+end

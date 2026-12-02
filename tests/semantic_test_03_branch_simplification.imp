@@ -1,0 +1,16 @@
+// Test: Branch simplification
+// Expected output for x = 5: 5, 6, 10 (one value per print statement)
+routine testBranchSimplification(x: integer) is
+    if true then
+        print x
+        print x + 1
+    else
+        print 999
+    end
+
+    if false then
+        print 111
+    else
+        print x * 2
+    end
+end

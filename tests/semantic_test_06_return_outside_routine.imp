@@ -1,0 +1,4 @@
+// Test: Return outside routine
+// Expected result: parsing or semantic analysis fails because return is top-level.
+var x is 5
+return x  // Error: return outside routine

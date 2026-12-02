@@ -1,0 +1,8 @@
+// Expected output when calling countdown(): 5, 4, 3, 2, 1 (one per line).
+routine countdown() is
+    var i is 5
+    while i > 0 loop
+        print i
+        i := i - 1
+    end
+end

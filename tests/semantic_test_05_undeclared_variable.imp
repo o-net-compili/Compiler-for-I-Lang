@@ -1,0 +1,5 @@
+// Test: Undeclared variable error
+// Expected result: semantic analysis fails with an undeclared-variable diagnostic.
+routine testUndeclaredVariable() is
+    print x  // Error: 'x' is not declared
+end
